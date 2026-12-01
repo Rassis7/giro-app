@@ -1,0 +1,67 @@
+# Code Standards — Context for AI
+
+> Clean Code best practices, language-agnostic, that apply to **all** code in this monorepo
+> (mobile and API). These are **hard rules**; the per-app `code-standards.md` files add
+> framework-specific rules on top of these.
+
+## Variable naming
+
+- **No diminutives.** Write `user`, not `u`; `config`, not `cfg`. Clarity beats brevity.
+- Be **specific about what the variable represents**. `filtered` says nothing;
+  `userStartWithLetterR` tells the reader exactly which subset it holds.
+- **Avoid generic names**: `data`, `response`, `list`, `args`, `params`, `props`. Name by role
+  and content, not by shape (`{ body, params }` instead of `(data, params)`).
+
+## Booleans
+
+- **Name as questions** using the prefixes `is`, `does`, `has`, `can`:
+  `isUserMajority`, `isLoading`, `canUserAccessPayments`.
+- Think **cause vs effect**: name the state that produces the effect, not the effect itself.
+  Use `isFormSubmitting` (cause), not `isButtonDisabled` (effect).
+
+Good vs bad:
+
+```ts
+const isUserMajority = user.age >= 18   // explicit Yes/No question
+const filtered = list.filter(...)        // generic; what was filtered?
+if (!isDisabled) {...}                   // negation; prefer isEnabled
+```
+
+## Conditionals
+
+- **Avoid negation in `if`.** Invert the boolean or the condition so the branch reads positive.
+- **Prefer early returns over `else`.** This keeps the happy path flat and the exit obvious.
+- **Avoid nested conditions.** Flatten guards with early returns so each concern is one level
+  deep.
+
+```ts
+// Prefer
+if (!user) return
+return user.name
+
+// Over
+if (user) {
+  return user.name
+} else {
+  return null
+}
+```
+
+## Parameters and destructuring
+
+- **Use objects as parameters** with descriptive, named members
+  (`{ body, params }` instead of `(data, params)`). The call site reads like a sentence and
+  order stops mattering.
+- **Avoid `null` for optional params.** Omit the field or model the absence explicitly instead
+  of passing `null`.
+
+## Magic numbers
+
+- **Name variables to indicate units.** A literal `100` means nothing; `discountInPercent`
+  does. Follow the pattern `priceInCents`, `discountInPercent`, `dateInIso`, `intervalInHours`.
+- Give semantic names to numbers that carry business meaning so intent survives refactors.
+
+## Cross-references
+
+- Mobile React Native specifics: `./mobile/code-standards.md`.
+- API specifics: `./api/code-standards.md`.

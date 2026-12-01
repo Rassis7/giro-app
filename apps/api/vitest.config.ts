@@ -1,0 +1,27 @@
+import { defineConfig } from "vitest/config";
+
+export default defineConfig({
+  test: {
+    globals: true,
+    environment: "node",
+    fileParallelism: false,
+    testTimeout: 10000,
+    include: ["src/**/*.test.ts", "tests/**/*.test.ts"],
+    env: {
+      NODE_ENV: "test",
+      PORT: "3001",
+      HOST: "127.0.0.1",
+      DATABASE_URL: "postgresql://base:base_password@localhost:5433/base_test",
+      REDIS_URL: "redis://:redis_password@localhost:6380",
+      JWT_ACCESS_SECRET: "test-access-secret-for-testing-minimum-length-32",
+      JWT_REFRESH_SECRET: "test-refresh-secret-for-testing-minimum-length-32",
+      CORS_ORIGIN: "http://localhost:5173",
+      LOG_LEVEL: "error",
+    },
+    coverage: {
+      provider: "v8",
+      include: ["src/**/*.ts"],
+      exclude: ["src/**/__tests__/**"],
+    },
+  },
+});
