@@ -26,7 +26,7 @@ describe("smoke", () => {
     const res = await app.inject({ method: "GET", url: "/" });
     expect(res.statusCode).toBe(200);
     const body = res.json<{ name: string; version: string; env: string }>();
-    expect(body.name).toBe("@base/api");
+    expect(body.name).toBe("Giro API");
     expect(typeof body.version).toBe("string");
     expect(body.env).toBe("test");
   });

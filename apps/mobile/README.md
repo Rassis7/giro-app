@@ -1,4 +1,4 @@
-# Mobile App (`@base/mobile`)
+# Giro Mobile (`@base/mobile`)
 
 App mobile **React Native + Expo SDK 57** deste monorepo. Redeve orientação global do
 [`AGENTS.md`](../../AGENTS.md) na raiz e da documentação em
@@ -53,18 +53,19 @@ distribuição interna) e **production** (canal `production`, loja).
 `runtimeVersion: fingerprint` — mudança nativa exige novo build; JS/assets vão por OTA no canal
 correto. Nunca enviar mudança nativa via OTA.
 
-## Ponto de observação: nomear identidades ao reutilizar
+## Configuração de identidade do Giro
 
-Este app herdou identidades genéricas de um boilerplate. Ao criar um produto novo, revise:
+Este app foi adaptado do boilerplate para o Giro. Antes de distribuir, configure os valores
+próprios do produto:
 
-- `app.config.ts`: `name`/`slug` (`mobile`), `scheme` (`mobile`), e
-  `APP_BUNDLE_IDENTIFIER_BASE` (`com.baseweb.mobile`) → bundle único do seu produto
-  (`...base.dev`/`.preview`/`.base` por ambiente).
+- `app.config.ts`: nome `Giro`, slug e scheme `giro`. O bundle ainda usa o padrão herdado
+  `com.baseweb.mobile`; defina `APP_BUNDLE_IDENTIFIER_BASE` com o identificador oficial do Giro
+  antes de gerar builds para distribuição.
 - `eas.json`: URLs `PREVIEW_API_URL`/`PRODUCTION_API_URL` (placeholders) e projeto EAS
   (`PLACEHOLDER_EAS_PROJECT_ID` em `app.config.ts`).
 - Sentry/PostHog: `EXPO_PUBLIC_SENTRY_DSN` (opcional), `PLACEHOLDER_ORG`/`PLACEHOLDER_PROJECT`
   (plugin), `EXPO_PUBLIC_POSTHOG_KEY` (reservado).
-- Verificar resíduos: `grep -rin "base\|mobile" …` — o app nasceu de um projeto de origem e
-  nomes legados podem vazar.
+- Antes de publicar, confira os placeholders e valores herdados listados no
+  [README raiz](../../README.md#identidade-e-configuração-do-giro).
 
 Sempre rode `npm run validate` antes de concluir mudanças em `apps/mobile`.

@@ -70,11 +70,12 @@
 
 | Environment | EAS profile | Channel | Distribution | Bundle id |
 |---|---|---|---|---|
-| Development | `development` | — (no OTA) | local `__DEV__` | `…base.dev` |
-| Preview | `preview` | `preview` | internal | `…base.preview` |
-| Production | `production` | `production` | store | `…base` |
+| Development | `development` | — (no OTA) | local `__DEV__` | configured base + `.dev` |
+| Preview | `preview` | `preview` | internal | configured base + `.preview` |
+| Production | `production` | `production` | store | configured base |
 
-- `APP_BUNDLE_IDENTIFIER_BASE` (default `com.baseweb.mobile`) resolves the suffixes.
+- `APP_BUNDLE_IDENTIFIER_BASE` (still defaults to `com.baseweb.mobile`) resolves these identifiers;
+  set it to the Giro bundle base before distribution builds.
 - `runtimeVersion: { policy: 'fingerprint' }`: a native change requires a **new build**;
   JS/assets ship as **OTA** on their channel. Channels are isolated.
 - `EXPO_PUBLIC_ENV` resolves the active environment.

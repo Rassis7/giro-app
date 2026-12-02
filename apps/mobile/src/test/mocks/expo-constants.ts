@@ -2,8 +2,8 @@ const extra = { env: 'development', apiBaseUrl: 'http://localhost:3000' };
 
 export default {
   expoConfig: {
-    name: 'mobile',
-    slug: 'mobile',
+    name: 'Giro',
+    slug: 'giro',
     version: '1.0.0',
     ios: {
       buildNumber: '1',
@@ -14,7 +14,7 @@ export default {
       package: 'com.baseweb.mobile.dev',
     },
     runtimeVersion: '1.0.0',
-    scheme: 'mobile',
+    scheme: 'giro',
     extra,
   },
 };

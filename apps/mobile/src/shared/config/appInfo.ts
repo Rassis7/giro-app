@@ -24,7 +24,7 @@ export function getAppInfo(): AppInfo {
   const expoConfig = Constants.expoConfig;
 
   return {
-    name: expoConfig?.name ?? 'mobile',
+    name: expoConfig?.name ?? 'Giro',
     version: expoConfig?.version ?? '1.0.0',
     buildNumber:
       expoConfig?.ios?.buildNumber ??

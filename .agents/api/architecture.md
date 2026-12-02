@@ -48,7 +48,7 @@ infra:
 - `GET /health` → `{ status: "ok" }` (liveness, sem dependências).
 - `GET /ready` → `{ status, checks: { database, cache } }` — `200` se conectado, `503` se
   degradado (readiness).
-- `GET /` → `{ name, version, env }` (`name` = `@base/api`).
+- `GET /` → `{ name, version, env }` (`name` = `Giro API`).
 
 ## Camadas
 

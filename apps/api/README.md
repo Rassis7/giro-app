@@ -1,8 +1,8 @@
-# Base API (`@base/api`)
+# Giro API (`@base/api`)
 
 Secure authentication API built with **Fastify 5**, **TypeScript**, **Prisma** (PostgreSQL), **Redis**, and **Argon2**.
 
-Part of the `base-native-web-project` monorepo (workspace `@base/api`).
+Part of the Giro monorepo (workspace `@base/api`).
 
 ## Architecture
 

@@ -75,7 +75,7 @@ export async function buildApp() {
 
   app.get("/", async (_request, reply) => {
     const version = await getPackageVersion();
-    reply.send({ name: "@base/api", version, env: env.NODE_ENV });
+    reply.send({ name: "Giro API", version, env: env.NODE_ENV });
   });
 
   return app;

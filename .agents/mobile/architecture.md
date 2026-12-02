@@ -72,7 +72,7 @@ Defaults do `queryClient` (`@/shared/query`): retry 1, `staleTime` 30s, `gcTime`
 - `KeyboardScreen` = KeyboardAvoidingView + ScrollView + SafeAreaScreen; iOS `behavior="padding"`,
   Android sem `behavior`; `keyboardShouldPersistTaps="handled"`. Chats: estratégia própria.
 - Helper `navigation` (`@/shared/navigation`): `push`, `replace` (auth/logout), `back`, `present`.
-- Deep links: scheme `mobile`, `parseDeepLink` + `useDeepLink`, **allowlist** (`/`, `/login`, `/settings`).
+- Deep links: scheme `giro`, `parseDeepLink` + `useDeepLink`, **allowlist** (`/`, `/login`, `/settings`).
 - Gestures: `GestureHandlerRootView` na raiz; RN Gesture Handler + Reanimated; `Sheet` é referência.
 
 ## Listas (ADR-0011)
@@ -85,9 +85,9 @@ Defaults do `queryClient` (`@/shared/query`): retry 1, `staleTime` 30s, `gcTime`
 
 | Ambiente    | EAS profile   | Channel      | Identificador   |
 | ----------- | ------------- | ------------ | --------------- |
-| Development | `development` | —            | `…base.dev`     |
-| Preview     | `preview`     | `preview`    | `…base.preview` |
-| Production  | `production`  | `production` | `…base`         |
+| Development | `development` | —            | configured bundle base + `.dev` |
+| Preview     | `preview`     | `preview`    | configured bundle base + `.preview` |
+| Production  | `production`  | `production` | configured bundle base |
 
 `runtimeVersion: {policy: 'fingerprint'}` → mudança nativa = novo build; JS/assets = OTA.
 Canais isolados. `EXPO_PUBLIC_ENV` resolve o ambiente.

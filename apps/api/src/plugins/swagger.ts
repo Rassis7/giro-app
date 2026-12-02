@@ -12,7 +12,7 @@ export async function initSwagger(app: FastifyInstance) {
     openapi: {
       openapi: "3.1.0",
       info: {
-        title: "@base/api",
+        title: "Giro API",
         description: "Secure authentication API with JWT access tokens and refresh token rotation.",
         version,
       },

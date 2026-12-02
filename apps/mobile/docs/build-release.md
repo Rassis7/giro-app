@@ -17,9 +17,9 @@ Este documento descreve como gerar e distribuir builds dos ambientes **Developme
 
 | Profile | Uso | Distribution | Channel | Identificadores |
 |---|---|---|---|---|
-| `development` | Dev client local | internal | — (sem updates) | `…base.dev` |
-| `preview` | QA/validação | internal | `preview` | `…base.preview` |
-| `production` | Publicação nas lojas | store | `production` | `…base` |
+| `development` | Dev client local | internal | — (sem updates) | bundle configurado + `.dev` |
+| `preview` | QA/validação | internal | `preview` | bundle configurado + `.preview` |
+| `production` | Publicação nas lojas | store | `production` | bundle configurado |
 
 Cada perfil define `EXPO_PUBLIC_ENV` e a `EXPO_PUBLIC_API_URL` correspondente.
 

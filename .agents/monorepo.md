@@ -6,7 +6,7 @@
 ## Layout
 
 ```
-base-native-web-project/
+giro-app/
 ├── .agents/          # documentação de contexto (comum + mobile/ + api/)
 ├── .github/workflows/ci.yml
 ├── apps/

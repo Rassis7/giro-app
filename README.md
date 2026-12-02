@@ -1,8 +1,8 @@
-# Base Native Web Project
+# Giro APP
 
-Plataforma **mobile reutilizável** construída sobre **React Native + Expo SDK 57**, com backend
-**Fastify** e contratos compartilhados. Não é um app isolado: é um **boilerplate** pensado para
-servir de base para novos produtos.
+Aplicativo Giro construído sobre a plataforma deste monorepo: **React Native + Expo SDK 57**,
+backend **Fastify** e contratos compartilhados. A estrutura e os padrões de desenvolvimento do
+boilerplate foram mantidos.
 
 | Camada | Diretório | Workspace | Stack |
 |---|---|---|---|
@@ -45,36 +45,30 @@ Infra local (API): `npm run docker:up` em `apps/api` sobe Postgres (`127.0.0.1:5
 - `.agents/decisions.md` + `.agents/adrs/` — ADRs (fonte de verdade; em conflito, a ADR vence).
 - `apps/mobile/README.md` e `apps/api/README.md` — guias de cada app.
 
-## Ponto de observação: nomear identidades no boilerplate
+## Identidade e configuração do Giro
 
-Este repositório **já foi um projeto com outra identidade** e virou um boilerplate genérico.
-Ao reutilizá-lo para um novo produto, você **deve** substituir as identidades herdadas que ainda
-aparecem. Algumas já foram limpas para um padrão neutro `base`/`@base`, mas ao criar um produto
-novo cada item abaixo precisa de revisão:
+O projeto mantém os workspaces `@base/mobile`, `@base/api` e `@base/contracts`, conforme o padrão
+do monorepo. Os identificadores genéricos de build e integração ainda precisam ser configurados
+para os ambientes do Giro antes de gerar builds ou publicar:
 
-| Onde | Padrão herdado | Ação esperada |
+| Onde | Configuração atual | Próximo passo |
 |---|---|---|
-| `package.json` de cada workspace | `@base/mobile`, `@base/api`, `@base/contracts` | Renomear para o nome do seu produto |
-| `apps/mobile/app.config.ts` | `name`/`slug` `mobile`, bundle `com.baseweb.*`, scheme `mobile` | Trocar identificadores do app |
-| API `apps/api/src/app/build-app.ts` e `src/plugins/swagger.ts` | nome retornado `@base/api`, título swagger | Trocar para o nome do produto |
-| `apps/api/docker-compose.yml` | containers `base-postgres`/`base-redis`, user/db `base`/`base_password` | Renomear p/ evitar colisão de nomes |
-| `DATABASE_URL`/`REDIS_URL` nos `.env*` | `base:base_password@…`, `redis_password` | Credenciais do seu ambiente |
-| `.env.example` → `.env` | `JWT_ACCESS_SECRET`/`JWT_REFRESH_SECRET` (min 32 chars) | Gerar secrets reais (`openssl rand -hex 32`) |
-| `PLACEHOLDER_*` / `PREVIEW_API_URL` / `PRODUCTION_API_URL` | placeholders em `app.config.ts` e CI | Substituir pelas URLs reais |
+| `apps/mobile/app.config.ts` e `apps/mobile/eas.json` | nome `Giro`, slug/scheme `giro`; bundle padrão `com.baseweb.mobile`; URLs de preview e produção são placeholders | Definir o bundle ID e URLs dos ambientes do Giro |
+| `apps/mobile/app.config.ts` | `PLACEHOLDER_EAS_PROJECT_ID`, `PLACEHOLDER_ORG`, `PLACEHOLDER_PROJECT` | Vincular o projeto EAS e configurar a integração Sentry, se usada |
+| `apps/api/.env` | conexão local usa Postgres e Redis; segredos JWT precisam ser definidos | Criar `.env` a partir de `.env.example` e gerar segredos locais |
+| `apps/api/docker-compose.yml` | containers, usuário e banco usam `base` | Ajustar apenas se houver colisão com outros ambientes locais |
 
-> Ponto de atenção registrado quando este projeto foi extraído de outro: **nomes antigos podem
-> vazar em lugares inesperados** (compose, swagger title, resposta de `GET /`, nomes de banco,
-> referências em docs). Antes de publicar um produto derivado, rode:
->
-> ```bash
-> grep -rin "base\|PLACEHOLDER\|PREVIEW_API_URL\|PRODUCTION_API_URL" . --exclude-dir=node_modules --exclude-dir=.git
-> ```
->
-> e confira que só restam os nomes intencionais.
+Antes de publicar, procure placeholders e identidades genéricas que ainda precisem de configuração:
+
+```bash
+grep -rin "PLACEHOLDER\|PREVIEW_API_URL\|PRODUCTION_API_URL" . --exclude-dir=node_modules --exclude-dir=.git
+```
+
+Confira os resultados e configure os valores necessários para cada ambiente. Os nomes `@base/*`
+são parte do padrão atual dos workspaces e não devem ser renomeados sem atualizar as instruções
+do monorepo e os consumidores dos contratos.
 
 ## Registro de decisões
 
-Decisões arquiteturais em `.agents/decisions.md` (ADR-0014 sobre ts-rest foi **rejeitada**;
-os contratos vivem em `@base/contracts` e são consumidos por `apps/api` e `apps/mobile`).
-Links relativos nos docs apontam para `.agents/…`; referências antigas a
-`docs/` são resíduo — trate como obsoleto e reporte em `.agents/mobile/maintenance.md`.
+Decisões arquiteturais em `.agents/decisions.md`. A ADR-0014 sobre ts-rest foi **rejeitada**;
+os contratos vivem em `@base/contracts` e são consumidos por `apps/api` e `apps/mobile`.
