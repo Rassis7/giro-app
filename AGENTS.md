@@ -1,4 +1,4 @@
-# Base Native Web Project — AI Agent Instructions
+# Giro — AI Agent Instructions
 
 This document is the entry point for any AI agent (or human) working in this monorepo.
 Read it before writing or changing code. Detail lives in `.agents/`; the rule *here* is:
@@ -6,11 +6,10 @@ Read it before writing or changing code. Detail lives in `.agents/`; the rule *h
 
 ## What this project is
 
-A reusable mobile platform (not an isolated app) built on React Native + Expo SDK 57,
-developed heavily with AI assistance, with clear separation of responsibilities and a
-familiarity path for React Web developers. The monorepo has `apps/mobile` (React Native),
-`apps/api` (Fastify backend) and `packages/contracts` (single source of truth for the
-front/back contracts, `@base/contracts`).
+Giro is a mobile app built on this monorepo's reusable platform, using React Native + Expo SDK 57,
+a Fastify backend, and shared contracts. The monorepo contains `apps/mobile` (React Native),
+`apps/api` (Fastify), and `packages/contracts` (the single source of truth for front/back
+contracts, `@base/contracts`).
 The layout anticipates `apps/web` (see Monorepo).
 
 ## Source-of-truth hierarchy
@@ -107,7 +106,7 @@ then Backend.
 - `KeyboardScreen` handles keyboard avoiding (iOS `padding`, Android none;
   `keyboardShouldPersistTaps="handled"`). Chats use their own strategy, no fixed offset.
 - Programmatic navigation via the `navigation` helper: `push`, `replace`, `back`, `present`.
-- Deep links: scheme `mobile`, central `parseDeepLink` + `useDeepLink`, **allowlist only**
+- Deep links: scheme `giro`, central `parseDeepLink` + `useDeepLink`, **allowlist only**
   (`/`, `/login`, `/settings`) — never arbitrary paths.
 - Gestures: `GestureHandlerRootView` at root; use the native gesture handlers; never simulate
   drag with `onScroll`/`onTouchMove`.

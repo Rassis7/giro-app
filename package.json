@@ -1,5 +1,5 @@
 {
-  "name": "base-native-web-project",
+  "name": "giro-app",
   "version": "1.0.0",
   "private": true,
   "workspaces": [
